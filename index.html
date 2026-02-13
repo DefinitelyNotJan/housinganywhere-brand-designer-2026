@@ -4,777 +4,543 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Jan Lönnqvist / Brand Designer / HousingAnywhere</title>
+    <title>Jan Lönnqvist · Brand Designer · HousingAnywhere</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+        :root {
+            --orange: #ff4b27;
+            --orange-light: #ff6b4a;
+            --melon: #ffbbae;
+            --melon-light: #ffe8e4;
+            --burnt: #923927;
+            --dark: #1a1a1a;
+            --gray: #666;
+            --light: #fdfbfa;
+        }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        :root {
-            --orange: #FF4B27;
-            --orange-soft: rgba(255, 75, 39, 0.08);
-            --orange-mid: rgba(255, 75, 39, 0.15);
-            --melon: #FFBBAE;
-            --burnt: #923927;
-            --white: #ffffff;
-            --bg: #FEFBFA;
-            --surface: #FFF6F4;
-            --text: #1a1a1a;
-            --text-70: rgba(26, 26, 26, 0.7);
-            --text-50: rgba(26, 26, 26, 0.5);
-            --text-30: rgba(26, 26, 26, 0.28);
-            --text-10: rgba(26, 26, 26, 0.08);
+        html {
+            scroll-behavior: smooth;
         }
-
-        html { scroll-behavior: smooth; }
 
         body {
-            font-family: 'Inter', -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
+            font-family: 'Source Sans Pro', -apple-system, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
         }
 
-        /* ====== NAV ====== */
         nav {
             position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 20px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 16px 48px;
-            background: rgba(254, 251, 250, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--text-10);
+            z-index: 100;
+            background: rgba(253, 251, 250, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
         }
 
-        nav .name {
-            font-size: 0.75rem;
+        .nav-logo {
+            font-size: 14px;
             font-weight: 700;
-            letter-spacing: 0.08em;
-            color: var(--text);
+            color: var(--orange);
+            letter-spacing: -0.02em;
         }
 
-        nav .nav-links a {
-            font-size: 0.65rem;
-            font-weight: 500;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text-30);
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--dark);
             text-decoration: none;
-            margin-left: 24px;
             transition: color 0.3s;
         }
 
-        nav .nav-links a:hover { color: var(--orange); }
-
-        /* ====== CONTENT ====== */
-        .content {
-            max-width: 880px;
-            margin: 0 auto;
-            padding: 0 40px;
+        .nav-links a:hover {
+            color: var(--orange);
         }
 
-        /* ====== HERO ====== */
         .hero {
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding-top: 80px;
-            position: relative;
+            align-items: center;
+            padding: 120px 40px 80px;
+            background: linear-gradient(135deg, var(--melon-light) 0%, var(--light) 50%);
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
         }
 
         .hero-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--orange);
-            margin-bottom: 28px;
-        }
-
-        .hero-label .dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--orange);
-        }
-
-        .hero h1 {
-            font-size: clamp(2.8rem, 5.5vw, 4.5rem);
-            font-weight: 800;
-            line-height: 1.08;
-            letter-spacing: -0.03em;
-            max-width: 650px;
-        }
-
-        .hero h1 .highlight {
-            color: var(--orange);
-        }
-
-        .hero-intro {
-            margin-top: 28px;
-            font-size: 1.05rem;
-            font-weight: 400;
-            line-height: 1.75;
-            color: var(--text-50);
-            max-width: 540px;
-        }
-
-        .hero-values {
-            display: flex;
-            gap: 8px;
-            margin-top: 40px;
-            flex-wrap: wrap;
-        }
-
-        .value-pill {
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 8px 16px;
-            border-radius: 100px;
-            background: var(--orange-soft);
-            color: var(--orange);
-        }
-
-        .scroll-cue {
-            position: absolute;
-            bottom: 32px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 0.55rem;
-            font-weight: 500;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--text-30);
-            text-align: center;
-            animation: breathe 3s ease-in-out infinite;
-        }
-
-        .scroll-cue::after {
-            content: '';
-            display: block;
-            width: 1px;
-            height: 24px;
-            background: linear-gradient(180deg, var(--text-30), transparent);
-            margin: 8px auto 0;
-        }
-
-        @keyframes breathe {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 0.6; }
-        }
-
-        /* ====== SECTIONS ====== */
-        section {
-            padding: 10vh 0;
-        }
-
-        .section-label {
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 0.2em;
-            text-transform: uppercase;
-            color: var(--orange);
-            margin-bottom: 32px;
-        }
-
-        .section-title {
-            font-size: clamp(1.8rem, 3vw, 2.5rem);
-            font-weight: 800;
-            line-height: 1.1;
-            letter-spacing: -0.02em;
-            margin-bottom: 20px;
-        }
-
-        .section-body {
-            font-size: 0.95rem;
-            font-weight: 400;
-            line-height: 1.8;
-            color: var(--text-50);
-            max-width: 580px;
-            margin-bottom: 16px;
-        }
-
-        .section-body strong {
-            color: var(--text);
-            font-weight: 600;
-        }
-
-        .divider {
-            height: 1px;
-            background: var(--text-10);
-        }
-
-        /* ====== MATCH CARDS ====== */
-        .match-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 1px;
-            background: var(--text-10);
-            margin: 32px 0;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid var(--text-10);
-        }
-
-        .match-card {
-            background: var(--white);
-            padding: 28px 24px;
-            transition: background 0.3s;
-        }
-
-        .match-card:hover { background: var(--surface); }
-
-        .match-card .tag {
-            font-size: 0.55rem;
+            font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.15em;
             text-transform: uppercase;
             color: var(--orange);
-            margin-bottom: 10px;
+            margin-bottom: 16px;
         }
 
-        .match-card h3 {
-            font-size: 0.95rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            line-height: 1.3;
-        }
-
-        .match-card p {
-            font-size: 0.82rem;
-            line-height: 1.6;
-            color: var(--text-30);
-        }
-
-        /* ====== SYSTEMS PANEL ====== */
-        .systems-panel {
-            background: var(--surface);
-            border: 1px solid rgba(255, 75, 39, 0.08);
-            border-radius: 12px;
-            padding: 40px;
-            margin: 36px 0;
-        }
-
-        .systems-panel h3 {
-            font-size: 1.2rem;
-            font-weight: 800;
+        .hero-title {
+            font-size: clamp(48px, 7vw, 72px);
+            font-weight: 900;
+            line-height: 1.0;
+            letter-spacing: -0.03em;
             margin-bottom: 24px;
         }
 
-        .systems-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
+        .hero-text {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 440px;
+            margin-bottom: 32px;
         }
 
-        .system-card {
-            background: var(--white);
-            border: 1px solid var(--text-10);
-            border-radius: 8px;
-            padding: 24px 20px;
-            text-align: center;
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+        }
+
+        .stat-value {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--orange);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray);
+            margin-top: 4px;
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(146, 57, 39, 0.1);
+            transform: rotate(2deg);
+        }
+
+        .hero-card-label {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--burnt);
+            margin-bottom: 12px;
+        }
+
+        .hero-card-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .hero-card-desc {
+            font-size: 15px;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .hero-card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 8px 16px;
+            background: var(--melon-light);
+            color: var(--burnt);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 20px;
+        }
+
+        section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--orange);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 48px;
+        }
+
+        .exp-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .exp-item {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 32px;
+            padding: 32px;
+            background: white;
+            border-radius: 16px;
+            border: 1px solid rgba(0,0,0,0.05);
             transition: all 0.3s;
         }
 
-        .system-card:hover {
-            border-color: var(--orange);
-            box-shadow: 0 4px 16px rgba(255, 75, 39, 0.06);
+        .exp-item:hover {
+            box-shadow: 0 10px 40px rgba(146, 57, 39, 0.08);
+            transform: translateY(-2px);
         }
 
-        .system-card .sc-icon {
-            width: 36px;
-            height: 36px;
-            margin: 0 auto 12px;
-            border-radius: 8px;
-            background: var(--orange-soft);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--orange);
+        .exp-year {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray);
         }
-
-        .system-card .sc-name {
-            font-size: 0.75rem;
-            font-weight: 700;
-            margin-bottom: 6px;
-        }
-
-        .system-card .sc-desc {
-            font-size: 0.75rem;
-            color: var(--text-30);
-            line-height: 1.5;
-        }
-
-        /* ====== EXPERIENCE ====== */
-        .exp-list {
-            margin: 28px 0;
-        }
-
-        .exp-row {
-            display: grid;
-            grid-template-columns: 170px 1fr;
-            gap: 24px;
-            padding: 20px 0;
-            border-bottom: 1px solid var(--text-10);
-        }
-
-        .exp-row:last-child { border-bottom: none; }
 
         .exp-company {
-            font-size: 0.75rem;
+            font-size: 20px;
             font-weight: 700;
-            letter-spacing: 0.04em;
-            color: var(--text);
+            margin-bottom: 4px;
+        }
+
+        .exp-role {
+            font-size: 15px;
+            color: var(--gray);
+            margin-bottom: 12px;
         }
 
         .exp-desc {
-            font-size: 0.88rem;
-            line-height: 1.65;
-            color: var(--text-50);
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
         }
 
-        /* ====== TOOLS ====== */
-        .tools-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin: 20px 0;
+        .skills-section {
+            background: var(--burnt);
+            color: white;
+            margin: 0;
+            max-width: none;
+            padding: 100px 40px;
         }
 
-        .tool-tag {
-            font-size: 0.6rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 8px 16px;
-            border-radius: 6px;
-            border: 1px solid var(--text-10);
-            color: var(--text-50);
+        .skills-section .section-label {
+            color: var(--melon);
+        }
+
+        .skills-section .section-title {
+            color: white;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: rgba(255,255,255,0.1);
+            padding: 32px;
+            border-radius: 16px;
             transition: all 0.3s;
         }
 
-        .tool-tag.primary {
-            border-color: rgba(255, 75, 39, 0.2);
-            color: var(--orange);
-            background: var(--orange-soft);
+        .skill-card:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-4px);
         }
 
-        /* ====== SUCCESS METRICS ====== */
-        .success-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 16px;
-            margin: 28px 0;
-        }
-
-        .success-card {
-            background: var(--white);
-            border: 1px solid var(--text-10);
-            border-radius: 8px;
-            padding: 24px;
-            transition: border-color 0.3s;
-        }
-
-        .success-card:hover { border-color: var(--melon); }
-
-        .success-card .sc-num {
-            font-size: 0.6rem;
+        .skill-name {
+            font-size: 18px;
             font-weight: 700;
-            color: var(--orange);
-            letter-spacing: 0.1em;
             margin-bottom: 8px;
         }
 
-        .success-card p {
-            font-size: 0.85rem;
-            line-height: 1.55;
-            color: var(--text-50);
+        .skill-desc {
+            font-size: 14px;
+            color: rgba(255,255,255,0.7);
         }
 
-        /* ====== CTA ====== */
+        .why-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .why-text {
+            font-size: 18px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .why-text strong {
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .why-visual {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--burnt) 100%);
+            border-radius: 24px;
+            padding: 48px;
+            color: white;
+        }
+
+        .why-visual-title {
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 16px;
+        }
+
+        .why-visual-text {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
         .cta {
-            padding: 10vh 0;
+            background: var(--melon-light);
             text-align: center;
-            border-top: 1px solid var(--text-10);
+            padding: 100px 40px;
+            max-width: none;
+            margin: 0;
         }
 
-        .cta p {
-            font-size: 0.95rem;
-            color: var(--text-30);
+        .cta-title {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .cta-text {
+            font-size: 18px;
+            color: var(--gray);
             margin-bottom: 32px;
         }
 
         .cta-buttons {
             display: flex;
+            gap: 16px;
             justify-content: center;
-            gap: 10px;
         }
 
-        .cta-buttons a {
-            font-size: 0.7rem;
+        .btn {
+            padding: 16px 36px;
+            font-size: 14px;
             font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
             text-decoration: none;
-            padding: 14px 32px;
-            border-radius: 8px;
-            border: 1.5px solid var(--orange);
-            color: var(--orange);
+            border-radius: 12px;
             transition: all 0.3s;
         }
 
-        .cta-buttons a:hover {
+        .btn-primary {
             background: var(--orange);
-            color: var(--white);
+            color: white;
         }
 
-        .cta-buttons a.filled {
-            background: var(--orange);
-            color: var(--white);
+        .btn-primary:hover {
+            background: var(--orange-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(255, 75, 39, 0.3);
         }
 
-        .cta-buttons a.filled:hover {
-            background: var(--burnt);
-            border-color: var(--burnt);
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            border: 2px solid var(--dark);
         }
 
-        /* ====== FOOTER ====== */
+        .btn-secondary:hover {
+            background: var(--dark);
+            color: white;
+        }
+
         footer {
-            padding: 28px 0;
+            padding: 40px;
             text-align: center;
-            font-size: 0.6rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--text-30);
+            font-size: 14px;
+            color: var(--gray);
         }
 
-        /* ====== RESPONSIVE ====== */
-        @media (max-width: 768px) {
-            nav { padding: 14px 20px; }
-            .content { padding: 0 20px; }
-            .match-grid { grid-template-columns: 1fr; border-radius: 8px; }
-            .systems-grid { grid-template-columns: 1fr; }
-            .success-grid { grid-template-columns: 1fr; }
-            .exp-row { grid-template-columns: 1fr; gap: 4px; }
+        @media (max-width: 900px) {
+            nav { padding: 16px 24px; }
+            .nav-links { display: none; }
+            .hero { padding: 100px 24px 60px; }
+            .hero-content { grid-template-columns: 1fr; gap: 48px; }
+            .hero-card { transform: none; }
+            section { padding: 60px 24px; }
+            .exp-item { grid-template-columns: 1fr; gap: 8px; }
+            .why-content { grid-template-columns: 1fr; }
             .cta-buttons { flex-direction: column; align-items: center; }
-            .cta-buttons a { width: 100%; max-width: 240px; text-align: center; }
-            .systems-panel { padding: 28px 20px; }
         }
-
-        /* ====== REVEAL ====== */
-        .reveal {
-            opacity: 0;
-            transform: translateY(20px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        .reveal.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .reveal-d1 { transition-delay: 0.1s; }
-        .reveal-d2 { transition-delay: 0.2s; }
     </style>
 </head>
 <body>
 
 <nav>
-    <div class="name">Jan Lönnqvist</div>
+    <span class="nav-logo">HousingAnywhere</span>
     <div class="nav-links">
-        <a href="#match">Fit</a>
-        <a href="#systems">Systems</a>
         <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
     </div>
 </nav>
 
-<div class="content">
-
-    <!-- ====== HERO ====== -->
-    <section class="hero">
-        <div class="hero-label reveal"><span class="dot"></span> Application / Brand Designer</div>
-        <h1 class="reveal reveal-d1">
-            Design that <span class="highlight">scales.</span><br>
-            Systems that <span class="highlight">empower.</span>
-        </h1>
-        <p class="hero-intro reveal reveal-d2">
-            I'm Jan Lönnqvist, a designer with 10+ years building brand systems, campaign assets, and reusable design frameworks for global brands. Currently managing the entire design workflow for GLS Group across 40 countries. I care about craft, consistency, and making design work at scale.
-        </p>
-        <div class="hero-values reveal reveal-d2">
-            <span class="value-pill">Ownership</span>
-            <span class="value-pill">Enabler</span>
-            <span class="value-pill">Changemaker</span>
-            <span class="value-pill">Connector</span>
-        </div>
-        <div class="scroll-cue">Scroll</div>
-    </section>
-
-    <div class="divider"></div>
-
-    <!-- ====== MATCH ====== -->
-    <section id="match">
-        <div class="section-label reveal">Your Requirements / My Experience</div>
-        <h2 class="section-title reveal">Direct Match</h2>
-
-        <div class="match-grid">
-            <div class="match-card reveal">
-                <div class="tag">You need</div>
-                <h3>3-5 years as a Brand Designer</h3>
-                <p>Experience with brand systems, templates, and design systems.</p>
-            </div>
-            <div class="match-card reveal">
-                <div class="tag">I bring</div>
-                <h3>10+ years building brand systems</h3>
-                <p>At Rituals, I defined design guidelines and updated the brand book. At GLS, I maintain templates and brand consistency across 40 markets.</p>
-            </div>
-
-            <div class="match-card reveal">
-                <div class="tag">You need</div>
-                <h3>Design for multiple channels</h3>
-                <p>Marketing, product, social, internal comms.</p>
-            </div>
-            <div class="match-card reveal">
-                <div class="tag">I bring</div>
-                <h3>Full multi-channel experience</h3>
-                <p>Social campaigns, OOH animations, print collateral, expo design, presentations for leadership, internal brand materials. Across every channel, every day.</p>
-            </div>
-
-            <div class="match-card reveal">
-                <div class="tag">You need</div>
-                <h3>Strong visual design fundamentals</h3>
-                <p>Typography, layout, color, composition.</p>
-            </div>
-            <div class="match-card reveal">
-                <div class="tag">I bring</div>
-                <h3>Deep design craft</h3>
-                <p>Educated in graphic design and print media. A decade of applying typography, layout, and color across brands like IKEA, Rituals, Filling Pieces, and GLS.</p>
-            </div>
-
-            <div class="match-card reveal">
-                <div class="tag">You need</div>
-                <h3>Strong Figma skills</h3>
-                <p>Components, styles, and libraries.</p>
-            </div>
-            <div class="match-card reveal">
-                <div class="tag">I bring</div>
-                <h3>Figma + full Adobe suite</h3>
-                <p>Figma for systems and collaboration. Illustrator, InDesign, Photoshop for production. Building component libraries and reusable assets is core to my workflow.</p>
-            </div>
-
-            <div class="match-card reveal">
-                <div class="tag">You need</div>
-                <h3>Collaboration mindset</h3>
-                <p>Cross-functional partners, design critiques, ambiguous briefs.</p>
-            </div>
-            <div class="match-card reveal">
-                <div class="tag">I bring</div>
-                <h3>Cross-team leadership experience</h3>
-                <p>Led design teams at HelloFresh and on the DHL account. At GLS, I collaborate daily with marketing, leadership, and regional teams across the world.</p>
-            </div>
-
-            <div class="match-card reveal">
-                <div class="tag">You need</div>
-                <h3>AI-assisted workflows</h3>
-                <p>Bonus: familiarity with motion, illustration, or AI tools.</p>
-            </div>
-            <div class="match-card reveal">
-                <div class="tag">I bring</div>
-                <h3>Active AI workflow integration</h3>
-                <p>Experimenting with Sora, Veo3, Runway, and Midjourney at GLS. Producing real campaign assets with AI and developing hybrid design workflows.</p>
+<section class="hero">
+    <div class="hero-content">
+        <div>
+            <div class="hero-label">Brand Designer · Rotterdam</div>
+            <h1 class="hero-title">Jan Lönnqvist</h1>
+            <p class="hero-text">Scaling brand systems across campaigns, product, and communications. 10+ years translating guidelines into assets teams can use.</p>
+            <div class="hero-tags">
+                <span class="tag">Brand Systems</span>
+                <span class="tag">Campaigns</span>
+                <span class="tag">Multi-channel</span>
+                <span class="tag">Templates</span>
             </div>
         </div>
-    </section>
-
-    <div class="divider"></div>
-
-    <!-- ====== SYSTEMS ====== -->
-    <section id="systems">
-        <div class="section-label reveal">Design Systems & Scalability</div>
-        <h2 class="section-title reveal">I build systems, not just assets</h2>
-        <p class="section-body reveal">
-            <strong>Brand consistency at scale is what I do every day.</strong> At GLS, I maintain design templates and brand assets for 40 countries. At Rituals, I owned the brand book and design guidelines. I understand that good systems reduce rework, empower teams, and raise quality across every touchpoint.
-        </p>
-
-        <div class="systems-panel reveal">
-            <h3>What I bring to Design Craft</h3>
-            <div class="systems-grid">
-                <div class="system-card">
-                    <div class="sc-icon">
-                        <svg width="16" height="16" viewBox="0 0 16 16"><rect x="1" y="1" width="6" height="6" rx="1" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1" fill="currentColor" opacity="0.4"/><rect x="1" y="9" width="6" height="6" rx="1" fill="currentColor" opacity="0.4"/><rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" opacity="0.2"/></svg>
-                    </div>
-                    <div class="sc-name">Reusable Templates</div>
-                    <div class="sc-desc">Building layouts and asset libraries teams can use independently.</div>
-                </div>
-                <div class="system-card">
-                    <div class="sc-icon">
-                        <svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 8h6M8 5v6" stroke="currentColor" stroke-width="1.5"/></svg>
-                    </div>
-                    <div class="sc-name">Brand Guidelines</div>
-                    <div class="sc-desc">Defining and maintaining visual standards that scale across teams.</div>
-                </div>
-                <div class="system-card">
-                    <div class="sc-icon">
-                        <svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 4h12M2 8h8M2 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-                    </div>
-                    <div class="sc-name">Cross-Market Consistency</div>
-                    <div class="sc-desc">Adapting designs for local markets while maintaining global brand.</div>
-                </div>
+        <div>
+            <div class="hero-card">
+                <div class="hero-card-label">Recent Work</div>
+                <div class="hero-card-title">40+ Markets</div>
+                <div class="hero-card-desc">Group-level brand design at GLS, campaign systems at Rituals, team leadership at HelloFresh.</div>
             </div>
         </div>
+    </div>
+</section>
 
-        <div class="section-label reveal" style="margin-top: 48px;">What Success Looks Like</div>
-        <div class="success-grid">
-            <div class="success-card reveal">
-                <div class="sc-num">01</div>
-                <p>Brand assets are easier to reuse, adapt, and scale across teams</p>
-            </div>
-            <div class="success-card reveal reveal-d1">
-                <div class="sc-num">02</div>
-                <p>Reduced design rework and faster delivery without sacrificing quality</p>
-            </div>
-            <div class="success-card reveal">
-                <div class="sc-num">03</div>
-                <p>Stronger consistency in how the brand shows up across all touchpoints</p>
-            </div>
-            <div class="success-card reveal reveal-d1">
-                <div class="sc-num">04</div>
-                <p>Teams feel empowered to use brand assets correctly and independently</p>
-            </div>
-        </div>
-        <p class="section-body reveal">These are your success metrics for the role. They're also what I've been delivering at GLS for 40 countries. Building systems that give teams confidence to work with the brand on their own is exactly what I do.</p>
-    </section>
-
-    <div class="divider"></div>
-
-    <!-- ====== EXPERIENCE ====== -->
-    <section id="experience">
-        <div class="section-label reveal">Career</div>
-        <h2 class="section-title reveal">Selected Experience</h2>
-
-        <div class="exp-list">
-            <div class="exp-row reveal">
+<section id="experience">
+    <div class="section-label">Experience</div>
+    <h2 class="section-title">Built for This Role</h2>
+    <div class="exp-grid">
+        <div class="exp-item">
+            <div class="exp-year">2024</div>
+            <div>
                 <div class="exp-company">GLS Group</div>
-                <div class="exp-desc">Designer. Group-level brand design across 40 countries. Campaigns, templates, presentations, expo, UI/UX. Building and maintaining brand systems at scale. AI workflow integration.</div>
+                <div class="exp-role">Senior Graphic Designer</div>
+                <div class="exp-desc">Group-level brand systems across 40+ countries. Campaign design, templates, and reusable assets at enterprise scale.</div>
             </div>
-            <div class="exp-row reveal">
-                <div class="exp-company">Rituals Cosmetics</div>
-                <div class="exp-desc">Lead Graphic Designer. Owned the brand book and design guidelines. Led Hammam campaign (highest sales in the product's history). Multi-channel campaign design across social, print, POS.</div>
+        </div>
+        <div class="exp-item">
+            <div class="exp-year">2022 — 24</div>
+            <div>
+                <div class="exp-company">Rituals</div>
+                <div class="exp-role">Visual Specialist</div>
+                <div class="exp-desc">Campaign design, in-store visuals, digital assets. Worked with product, marketing, and retail teams to maintain brand consistency.</div>
             </div>
-            <div class="exp-row reveal">
+        </div>
+        <div class="exp-item">
+            <div class="exp-year">2022</div>
+            <div>
                 <div class="exp-company">HelloFresh</div>
-                <div class="exp-desc">Team Lead, Graphic Design. Led team of 3. Recipe cards, brand collaborations, multi-brand design across HelloFresh and Green Chef.</div>
-            </div>
-            <div class="exp-row reveal">
-                <div class="exp-company">IKEA</div>
-                <div class="exp-desc">Art Direction, Photography. Sustainability campaign. Photography, editing, and awareness design.</div>
-            </div>
-            <div class="exp-row reveal">
-                <div class="exp-company">DHL (Agency)</div>
-                <div class="exp-desc">Team Lead. Led the DHL account at agency level. Data-driven persona design and localized campaigns across regions.</div>
-            </div>
-            <div class="exp-row reveal">
-                <div class="exp-company">Agencies</div>
-                <div class="exp-desc">Lönnberg, Cocomms, Pixmill, Planex, Valve. Foundation in production, editorial, packaging, and client-facing creative work.</div>
+                <div class="exp-role">Creative / DTP, Team Lead</div>
+                <div class="exp-desc">Led team of 3. Brand, campaign, and performance creative across multiple markets. Templates and shared components.</div>
             </div>
         </div>
-
-        <div class="section-label reveal" style="margin-top: 44px;">Toolkit</div>
-        <div class="tools-wrap reveal">
-            <span class="tool-tag primary">Figma</span>
-            <span class="tool-tag primary">Illustrator</span>
-            <span class="tool-tag primary">InDesign</span>
-            <span class="tool-tag primary">Photoshop</span>
-            <span class="tool-tag">After Effects</span>
-            <span class="tool-tag">Premiere Pro</span>
-            <span class="tool-tag">Midjourney</span>
-            <span class="tool-tag">Sora</span>
-            <span class="tool-tag">Veo3</span>
-            <span class="tool-tag">Runway</span>
+        <div class="exp-item">
+            <div class="exp-year">2019</div>
+            <div>
+                <div class="exp-company">Valve</div>
+                <div class="exp-role">Art Director</div>
+                <div class="exp-desc">Art direction, brand identity, campaign design. Translating creative vision into practical, scalable assets.</div>
+            </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <div class="divider"></div>
-
-    <!-- ====== CTA ====== -->
-    <section class="cta" id="contact">
-        <h2 class="section-title reveal">Let's build something that scales.</h2>
-        <p class="reveal reveal-d1">Brand Designer / HousingAnywhere, Rotterdam</p>
-        <div class="cta-buttons reveal reveal-d2">
-            <a href="mailto:jan.lonnqvist@windowslive.com" class="filled">Email Me</a>
-            <a href="tel:+31619584748">+31 619 584 748</a>
+<section class="skills-section" id="skills">
+    <div class="section-label">Capabilities</div>
+    <h2 class="section-title">What I Bring</h2>
+    <div class="skills-grid">
+        <div class="skill-card">
+            <div class="skill-name">Brand Systems</div>
+            <div class="skill-desc">Guidelines, templates, and reusable components. Figma libraries that scale.</div>
         </div>
-    </section>
+        <div class="skill-card">
+            <div class="skill-name">Multi-channel</div>
+            <div class="skill-desc">Social, web, email, product, presentations. Consistent across every touchpoint.</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-name">Adobe Suite</div>
+            <div class="skill-desc">Photoshop, Illustrator, InDesign, After Effects. Full production toolkit.</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-name">Motion & Video</div>
+            <div class="skill-desc">Short-form video, animations, motion graphics for social and product.</div>
+        </div>
+        <div class="skill-card">
+            <div class="skill-name">AI Workflows</div>
+            <div class="skill-desc">AI tools for rapid ideation and production at scale.</div>
+        </div>
+    </div>
+</section>
 
-    <footer>
-        Jan Lönnqvist / Helsinki &middot; Amsterdam &middot; San Francisco / 2026
-    </footer>
+<section id="why">
+    <div class="section-label">Why HousingAnywhere</div>
+    <h2 class="section-title">Perfect Fit</h2>
+    <div class="why-content">
+        <div class="why-text">
+            <p>HousingAnywhere needs someone to <strong>scale brand systems</strong> across campaigns, product, and internal communications — exactly what I've done at GLS, Rituals, and HelloFresh.</p>
+            <br>
+            <p>I work across <strong>Product, Marketing, and Content teams</strong>, translating guidelines into practical assets that reduce rework and maintain consistency.</p>
+            <br>
+            <p>Based in the Netherlands, ready to contribute from day one.</p>
+        </div>
+        <div class="why-visual">
+            <div class="why-visual-title">Rent Easy. Live Free.</div>
+            <div class="why-visual-text">Ready to help evolve HousingAnywhere's visual identity across every touchpoint.</div>
+        </div>
+    </div>
+</section>
 
-</div>
+<section class="cta" id="contact">
+    <h2 class="cta-title">Let's Talk</h2>
+    <p class="cta-text">Ready to bring brand consistency and creative quality to HousingAnywhere.</p>
+    <div class="cta-buttons">
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank" class="btn btn-primary">Portfolio</a>
+        <a href="mailto:jan.lonnqvist@windowslive.com" class="btn btn-secondary">Get in Touch</a>
+    </div>
+</section>
 
-<script>
-// Advanced Protection
-(function(){
-    // Disable right-click
-    document.addEventListener('contextmenu', e => e.preventDefault());
-
-    // Disable keyboard shortcuts for dev tools
-    document.addEventListener('keydown', e => {
-        if (e.key === 'F12' ||
-            (e.ctrlKey && e.shiftKey && ['I','J','C','K'].includes(e.key.toUpperCase())) ||
-            (e.ctrlKey && e.key.toUpperCase() === 'U') ||
-            (e.metaKey && e.altKey && ['I','J','C','K','U'].includes(e.key.toUpperCase())) ||
-            (e.metaKey && e.shiftKey && e.key.toUpperCase() === 'C')) {
-            e.preventDefault();
-            return false;
-        }
-    });
-
-    // Disable text selection
-    document.addEventListener('selectstart', e => e.preventDefault());
-
-    // Disable drag
-    document.addEventListener('dragstart', e => e.preventDefault());
-
-    // Detect DevTools
-    const devtools = { open: false };
-    const threshold = 160;
-    setInterval(() => {
-        const widthThreshold = window.outerWidth - window.innerWidth > threshold;
-        const heightThreshold = window.outerHeight - window.innerHeight > threshold;
-        if (widthThreshold || heightThreshold) {
-            if (!devtools.open) {
-                devtools.open = true;
-                document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#000;color:#fff;font-family:sans-serif;font-size:24px;">Access Denied</div>';
-            }
-        }
-    }, 500);
-
-    // Clear console
-    console.clear();
-    console.log('%cStop!', 'color:red;font-size:48px;font-weight:bold');
-    console.log('%cThis is a protected application.', 'font-size:16px');
-})();
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) entry.target.classList.add('visible');
-        });
-    }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+<footer>
+    Rotterdam, Netherlands
+</footer>
 
 </body>
 </html>
