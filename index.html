@@ -38,20 +38,17 @@
             top: 0;
             left: 0;
             right: 0;
-            padding: 20px 40px;
+            padding: 24px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 100;
-            background: rgba(253, 251, 250, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
         }
 
         .nav-logo {
             font-size: 14px;
             font-weight: 700;
-            color: var(--orange);
+            color: var(--melon);
             letter-spacing: -0.02em;
         }
 
@@ -63,7 +60,7 @@
         .nav-links a {
             font-size: 14px;
             font-weight: 600;
-            color: var(--dark);
+            color: rgba(255,255,255,0.7);
             text-decoration: none;
             transition: color 0.3s;
         }
@@ -76,102 +73,62 @@
             min-height: 100vh;
             display: flex;
             align-items: center;
+            justify-content: center;
             padding: 120px 40px 80px;
-            background: linear-gradient(135deg, var(--melon-light) 0%, var(--light) 50%);
+            background: var(--burnt);
+            color: white;
+            text-align: center;
         }
 
         .hero-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 80px;
-            align-items: center;
+            max-width: 900px;
         }
 
         .hero-label {
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 700;
-            letter-spacing: 0.15em;
+            letter-spacing: 0.25em;
             text-transform: uppercase;
-            color: var(--orange);
-            margin-bottom: 16px;
+            color: var(--melon);
+            margin-bottom: 32px;
         }
 
         .hero-title {
-            font-size: clamp(48px, 7vw, 72px);
+            font-size: clamp(64px, 12vw, 120px);
             font-weight: 900;
-            line-height: 1.0;
-            letter-spacing: -0.03em;
-            margin-bottom: 24px;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            margin-bottom: 32px;
         }
 
         .hero-text {
-            font-size: 18px;
-            color: var(--gray);
-            max-width: 440px;
-            margin-bottom: 32px;
+            font-size: 20px;
+            color: rgba(255,255,255,0.7);
+            max-width: 550px;
+            margin: 0 auto 48px;
+            line-height: 1.7;
         }
 
         .hero-stats {
             display: flex;
-            gap: 48px;
+            justify-content: center;
+            gap: 80px;
         }
 
         .stat-value {
-            font-size: 42px;
+            font-size: 56px;
             font-weight: 900;
             color: var(--orange);
             line-height: 1;
         }
 
         .stat-label {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--gray);
-            margin-top: 4px;
-        }
-
-        .hero-card {
-            background: white;
-            border-radius: 24px;
-            padding: 40px;
-            box-shadow: 0 20px 60px rgba(146, 57, 39, 0.1);
-            transform: rotate(2deg);
-        }
-
-        .hero-card-label {
             font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.1em;
+            font-weight: 600;
+            color: rgba(255,255,255,0.5);
+            margin-top: 8px;
+            letter-spacing: 0.15em;
             text-transform: uppercase;
-            color: var(--burnt);
-            margin-bottom: 12px;
-        }
-
-        .hero-card-title {
-            font-size: 24px;
-            font-weight: 700;
-            margin-bottom: 20px;
-        }
-
-        .hero-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 24px;
-        }
-
-        .hero-card-desc {
-            font-size: 15px;
-            color: var(--gray);
-            line-height: 1.6;
-        }
-
-        .hero-card-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
         }
 
         .tag {
@@ -424,22 +381,17 @@
 
 <section class="hero">
     <div class="hero-content">
-        <div>
-            <div class="hero-label">Brand Designer · Rotterdam</div>
-            <h1 class="hero-title">Jan Lönnqvist</h1>
-            <p class="hero-text">Scaling brand systems across campaigns, product, and communications. 10+ years translating guidelines into assets teams can use.</p>
-            <div class="hero-tags">
-                <span class="tag">Brand Systems</span>
-                <span class="tag">Campaigns</span>
-                <span class="tag">Multi-channel</span>
-                <span class="tag">Templates</span>
+        <div class="hero-label">Brand Designer · Rotterdam</div>
+        <h1 class="hero-title">Jan<br>Lönnqvist</h1>
+        <p class="hero-text">Scaling brand systems across campaigns, product, and communications. Translating guidelines into assets teams can use.</p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-value">10+</div>
+                <div class="stat-label">Years</div>
             </div>
-        </div>
-        <div>
-            <div class="hero-card">
-                <div class="hero-card-label">Recent Work</div>
-                <div class="hero-card-title">40+ Markets</div>
-                <div class="hero-card-desc">Group-level brand design at GLS, campaign systems at Rituals, team leadership at HelloFresh.</div>
+            <div class="stat">
+                <div class="stat-value">40+</div>
+                <div class="stat-label">Markets</div>
             </div>
         </div>
     </div>
